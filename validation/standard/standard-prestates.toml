@@ -505,6 +505,14 @@ hash="0x039dad0a73ec8d59336fd1ca75f0e479df3ced76a52c1a868712017ce54cc8cf"
 type="cannon64-kona-interop"
 hash="0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d"
 
+[[prestates."1.10.0"]]
+type="cannon64-kona"
+hash="0x039dad0a73ec8d59336fd1ca75f0e479df3ced76a52c1a868712017ce54cc8cf"
+
+[[prestates."1.10.0"]]
+type="cannon64-kona-interop"
+hash="0x034589520fac03115a1d2f1dc8ae3632c15593d4b084a6bbb985966f20fed93d"
+
 [[prestates."0.0.1"]]
 type="kona-sp1"
 hash="0x007a57c684472769fa73877d2fae9feef79fb64a5f833f8e4fe40ed63ca4286c"
