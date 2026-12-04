@@ -38,8 +38,7 @@ func mainErr() error {
 			if (cfg.ShortName == "op" && superchain == "mainnet") ||
 				(cfg.ShortName == "boba" && superchain == "mainnet") ||
 				(cfg.ShortName == "boba" && superchain == "sepolia") ||
-				(cfg.ShortName == "celo" && superchain == "mainnet") ||
-				(cfg.ShortName == "whitechain" && superchain == "mainnet") {
+				(cfg.ShortName == "celo" && superchain == "mainnet") {
 				output.WriteWarn("skipping %s %s - chain was migrated from a legacy state", cfg.ShortName, superchain)
 				continue
 			}
