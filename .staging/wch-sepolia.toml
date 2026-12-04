@@ -26,7 +26,7 @@ deployment_l2_contracts_version = "tag://op-contracts/v6.0.0"
   holocene_time = 0
   isthmus_time = 0
   jovian_time = 0
-  # karst_time intentionally absent — not present in their rollup.json
+  karst_time = 1795176000
 
 [optimism]
   eip1559_elasticity = 6
