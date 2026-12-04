@@ -9,24 +9,17 @@ batch_inbox_addr = "0x00be0E81141C6Fb68542d5F4B29900c42AD8d43e"
 block_time = 1
 seq_window_size = 3600
 max_sequencer_drift = 600
-superchain = "sepolia"
-base_fee_vault_recipient = "0x044a91B182C3B4c1b645421d9a3c498Dfa7cCb85"
-l1_fee_vault_recipient = "0x044a91B182C3B4c1b645421d9a3c498Dfa7cCb85"
-sequencer_fee_vault_recipient = "0x044a91B182C3B4c1b645421d9a3c498Dfa7cCb85"
-deployment_tx_hash = "0x830fa41261f3f18d04bd0958392eaa7c25416aac65d89d8ef023a331f939cb75"
-deployment_l1_contracts_version = "tag://op-contracts/v6.0.0"
-deployment_l2_contracts_version = "tag://op-contracts/v6.0.0"
 
 [hardforks]
-  canyon_time = 0
-  delta_time = 0
-  ecotone_time = 0
-  fjord_time = 0
-  granite_time = 0
-  holocene_time = 0
-  isthmus_time = 0
-  jovian_time = 0
-  karst_time = 1795176000
+  canyon_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  delta_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  ecotone_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  fjord_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  granite_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  holocene_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  isthmus_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  jovian_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  karst_time = 1795176000 # Fri 20 Nov 2026 12:00:00 UTC
 
 [optimism]
   eip1559_elasticity = 6

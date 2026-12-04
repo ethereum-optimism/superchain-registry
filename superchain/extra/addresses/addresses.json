@@ -293,6 +293,27 @@
     "SystemConfigProxy": "0x7A8Ed66B319911A0F3E7288BDdAB30d9c0C875c3",
     "UnsafeBlockSigner": "0x3cDacd9da979ab023a9f2D16C42AFA062CCF33F5"
   },
+  "1874": {
+    "AddressManager": "0xa848d05c539B0E03AfAB6E4DB5C4e02568689e41",
+    "AnchorStateRegistryProxy": "0x4Da165963420dEeb0788f338b7A1Df41e535A32c",
+    "BatchSubmitter": "0x7D451299Ab21Bfa7132c690b91D749756ec1Dbb7",
+    "DisputeGameFactoryProxy": "0xfaa2fAA8912C069c01abc169c33713c79027c833",
+    "EthLockboxProxy": "0xA06f6ab459ddd8Ac8Df644f462B7D80C749F7fee",
+    "Guardian": "0x044a91B182C3B4c1b645421d9a3c498Dfa7cCb85",
+    "L1CrossDomainMessengerProxy": "0x547967f45d19Dc4Ca0A056Ba525Afe99BDA18a88",
+    "L1ERC721BridgeProxy": "0x1e419Fc5575bBD6d352582E9D8073918D79F0C5B",
+    "L1StandardBridgeProxy": "0x0c50bE539AB5D72d226038928F2eB25100899DED",
+    "OptimismMintableERC20FactoryProxy": "0x5898f6c319842A379799D634C6Ed2dA960a42B9B",
+    "OptimismPortalProxy": "0xFF9b597b0781457ae6aa7256Ca5ed5839bF7D0C3",
+    "Proposer": "0x422aF6C5af85798414F1Cb8df68716B70A80C63d",
+    "ProxyAdmin": "0x1E46b85eB0a0407Ae0f808D28207D8e0300b3a7A",
+    "ProxyAdminOwner": "0x044a91B182C3B4c1b645421d9a3c498Dfa7cCb85",
+    "SuperPermissionedDisputeGame": "0x5C3eb47cB0174aea522a2a9Ae79487139A53D691",
+    "SuperchainConfig": "0x11854D3146a460D095943C3231F2755ba342426E",
+    "SystemConfigOwner": "0x96eA6e813328FcF11b577193f59C762e6c3166c9",
+    "SystemConfigProxy": "0x9328Ea869949f33c57B7b680B6EdB58769e2181c",
+    "UnsafeBlockSigner": "0x5c846d98a3b37CAe4b1A55c6B66DCD94df137363"
+  },
   "1946": {
     "AddressManager": "0x6e8A77673109783001150DFA770E6c662f473DA9",
     "AnchorStateRegistryProxy": "0x90066735EE774b405C4f54bfeC05b07f16D67188",
