@@ -80,14 +80,15 @@ func FetchGlobalChainIDs() (map[uint64]ChainEntry, error) {
 // ValidateGenesisIntegrity checks that the genesis JSON, with a chain config derived from cfg,
 // hashes to the genesis block hash in cfg.
 //
-// The genesis may be a stub: an empty alloc plus op-geth's "stateHash" key, which gives the state
-// root of a state too large to keep in the registry. A stub must also give "withdrawalsRoot" when
+// The genesis may give its state root instead of its state: an empty alloc plus op-geth's
+// "stateHash" key, for a state too large to keep in the registry. Such a genesis must also give
+// "withdrawalsRoot" when
 // Isthmus is active at genesis, since that header field is the L2ToL1MessagePasser's storage root,
-// which the empty alloc cannot provide. A stub's header is built from its fields with those two
+// which the empty alloc cannot provide. Its header is built from its fields with those two
 // roots, so every header field is still checked against the genesis hash; only the state behind
 // the state root cannot be checked.
 func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) error {
-	stub, genesisJSON, err := splitStubGenesis(genesisJSON)
+	roots, genesisJSON, err := splitStateHashGenesis(genesisJSON)
 	if err != nil {
 		return err
 	}
@@ -103,19 +104,19 @@ func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) er
 	genesis.Config = chainConfig
 
 	block := genesis.ToBlock()
-	if stub != nil {
+	if roots != nil {
 		if len(genesis.Alloc) != 0 {
-			return errors.New("stub genesis has both a stateHash and a non-empty alloc")
+			return errors.New("genesis has both a stateHash and a non-empty alloc")
 		}
 		header := block.Header()
-		header.Root = stub.StateHash
+		header.Root = roots.StateHash
 		if chainConfig.IsIsthmus(genesis.Timestamp) {
-			if stub.WithdrawalsRoot == nil {
-				return errors.New("stub genesis is missing withdrawalsRoot, required when Isthmus is active at genesis")
+			if roots.WithdrawalsRoot == nil {
+				return errors.New("genesis with a stateHash is missing withdrawalsRoot, required when Isthmus is active at genesis")
 			}
-			header.WithdrawalsHash = stub.WithdrawalsRoot
-		} else if stub.WithdrawalsRoot != nil {
-			return errors.New("stub genesis sets withdrawalsRoot, which is only used when Isthmus is active at genesis")
+			header.WithdrawalsHash = roots.WithdrawalsRoot
+		} else if roots.WithdrawalsRoot != nil {
+			return errors.New("genesis with a stateHash sets withdrawalsRoot, which is only used when Isthmus is active at genesis")
 		}
 		block = block.WithSeal(header)
 	}
@@ -127,15 +128,16 @@ func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) er
 	return nil
 }
 
-// stubGenesis holds the header roots that a stub genesis gives in place of its state.
-type stubGenesis struct {
+// stateHashRoots holds the header roots that a genesis with a stateHash gives in place of its state.
+type stateHashRoots struct {
 	StateHash       common.Hash
 	WithdrawalsRoot *common.Hash
 }
 
-// splitStubGenesis returns the stub roots of genesisJSON, or nil if it is not a stub, together
-// with the genesis JSON without the stub keys, which op-core's genesis decoder does not accept.
-func splitStubGenesis(genesisJSON json.RawMessage) (*stubGenesis, json.RawMessage, error) {
+// splitStateHashGenesis returns the stateHash and withdrawalsRoot of genesisJSON, or nil if it has
+// no stateHash, together with the genesis JSON without those keys, which op-core's genesis decoder
+// does not accept.
+func splitStateHashGenesis(genesisJSON json.RawMessage) (*stateHashRoots, json.RawMessage, error) {
 	var fields map[string]json.RawMessage
 	if err := json.Unmarshal(genesisJSON, &fields); err != nil {
 		return nil, nil, fmt.Errorf("failed to decode genesis: %w", err)
@@ -145,13 +147,13 @@ func splitStubGenesis(genesisJSON json.RawMessage) (*stubGenesis, json.RawMessag
 		return nil, genesisJSON, nil
 	}
 
-	stub := new(stubGenesis)
-	if err := json.Unmarshal(rawStateHash, &stub.StateHash); err != nil {
+	roots := new(stateHashRoots)
+	if err := json.Unmarshal(rawStateHash, &roots.StateHash); err != nil {
 		return nil, nil, fmt.Errorf("failed to decode genesis stateHash: %w", err)
 	}
 	if rawWithdrawalsRoot, ok := fields["withdrawalsRoot"]; ok {
-		stub.WithdrawalsRoot = new(common.Hash)
-		if err := json.Unmarshal(rawWithdrawalsRoot, stub.WithdrawalsRoot); err != nil {
+		roots.WithdrawalsRoot = new(common.Hash)
+		if err := json.Unmarshal(rawWithdrawalsRoot, roots.WithdrawalsRoot); err != nil {
 			return nil, nil, fmt.Errorf("failed to decode genesis withdrawalsRoot: %w", err)
 		}
 	}
@@ -162,7 +164,7 @@ func splitStubGenesis(genesisJSON json.RawMessage) (*stubGenesis, json.RawMessag
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to re-encode genesis: %w", err)
 	}
-	return stub, stripped, nil
+	return roots, stripped, nil
 }
 
 // opChainConfig returns the chain config of cfg's chain, as op-core builds it from the registry's

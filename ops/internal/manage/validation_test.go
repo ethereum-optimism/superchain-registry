@@ -106,13 +106,14 @@ func TestValidateGenesisIntegrity(t *testing.T) {
 	}
 }
 
-func TestValidateGenesisIntegrityStub(t *testing.T) {
-	// stubchain is Whitechain Mainnet: its genesis is L2 block 50961390, with Isthmus active,
-	// and is staged as a stub (empty alloc plus stateHash and withdrawalsRoot).
-	readStub := func(t *testing.T) (*config.Chain, map[string]any) {
-		cfg, err := ReadChainConfig("testdata", "mainnet", "stubchain")
+func TestValidateGenesisIntegrityStateHash(t *testing.T) {
+	// The whitechain fixture is Whitechain Mainnet: its genesis is L2 block 50961390, with Isthmus
+	// active, and gives its state root instead of its state (empty alloc plus stateHash and
+	// withdrawalsRoot).
+	readGenesis := func(t *testing.T) (*config.Chain, map[string]any) {
+		cfg, err := ReadChainConfig("testdata", "mainnet", "whitechain")
 		require.NoError(t, err)
-		genesisJSON, err := ReadSuperchainGenesis("testdata", "mainnet", "stubchain")
+		genesisJSON, err := ReadSuperchainGenesis("testdata", "mainnet", "whitechain")
 		require.NoError(t, err)
 		var fields map[string]any
 		require.NoError(t, json.Unmarshal(genesisJSON, &fields))
@@ -124,9 +125,9 @@ func TestValidateGenesisIntegrityStub(t *testing.T) {
 		return ValidateGenesisIntegrity(cfg, genesisJSON)
 	}
 
-	t.Run("validates a stub genesis successfully", func(t *testing.T) {
+	t.Run("validates a genesis with a stateHash successfully", func(t *testing.T) {
 		t.Parallel()
-		cfg, fields := readStub(t)
+		cfg, fields := readGenesis(t)
 		require.NoError(t, validate(t, cfg, fields))
 	})
 
@@ -177,7 +178,7 @@ func TestValidateGenesisIntegrityStub(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			cfg, fields := readStub(t)
+			cfg, fields := readGenesis(t)
 			tt.mutator(fields, cfg)
 			err := validate(t, cfg, fields)
 			require.Error(t, err)
@@ -185,9 +186,9 @@ func TestValidateGenesisIntegrityStub(t *testing.T) {
 		})
 	}
 
-	t.Run("validates a pre-Isthmus stub and rejects its withdrawalsRoot", func(t *testing.T) {
+	t.Run("validates a pre-Isthmus genesis with a stateHash and rejects its withdrawalsRoot", func(t *testing.T) {
 		t.Parallel()
-		// Turn testchain's full genesis (pre-Isthmus) into a stub of itself.
+		// Replace testchain's alloc (pre-Isthmus) with its state root.
 		cfg, err := ReadChainConfig("testdata", "sepolia", "testchain")
 		require.NoError(t, err)
 		genesisJSON, err := ReadSuperchainGenesis("testdata", "sepolia", "testchain")
