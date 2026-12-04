@@ -745,3 +745,17 @@
     chain = "sepolia"
   [chains.fault_proofs]
     status = "permissioned"
+
+[[chains]]
+  name = "Whitechain"
+  identifier = "mainnet/wch"
+  chain_id = 1875
+  rpc = ["https://rpc.whitechain.io"]
+  explorers = ["https://explorer.whitechain.io"]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "mainnet"
+  [chains.fault_proofs]
+    status = "permissioned"

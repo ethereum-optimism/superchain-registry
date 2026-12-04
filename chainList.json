@@ -1064,5 +1064,25 @@
     "faultProofs": {
       "status": "permissioned"
     }
+  },
+  {
+    "name": "Whitechain",
+    "identifier": "mainnet/wch",
+    "chainId": 1875,
+    "rpc": [
+      "https://rpc.whitechain.io"
+    ],
+    "explorers": [
+      "https://explorer.whitechain.io"
+    ],
+    "governedByOptimism": false,
+    "dataAvailabilityType": "eth-da",
+    "parent": {
+      "type": "L2",
+      "chain": "mainnet"
+    },
+    "faultProofs": {
+      "status": "permissioned"
+    }
   }
 ]
