@@ -1,13 +1,13 @@
-name = "sepolia-devnet-5"
-public_rpc = "https://sepolia-devnet-5.optimism.io/rpc"
+name = "sepolia-devnet-4"
+public_rpc = "https://sepolia-devnet-4.optimism.io/rpc"
 sequencer_rpc = ""
 explorer = ""
 governed_by_optimism = false
 superchain_time = 0
 data_availability_type = "eth-da"
-chain_id = 420130020
-batch_inbox_addr = "0x00a6C5C31c17F1136AFb82e5A3bc89fd5529D628"
-block_time = 1
+chain_id = 420130019
+batch_inbox_addr = "0x005cF804Ab8bb0f6901683b591d90b7Eb7f9e30f"
+block_time = 2
 seq_window_size = 3600
 max_sequencer_drift = 600
 
@@ -21,35 +21,37 @@ max_sequencer_drift = 600
   isthmus_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
   jovian_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
   karst_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  lagoon_time = 1794603601 # Fri 13 Nov 2026 21:00:01 UTC
 
 [interop]
   [interop.dependencies]
+    [interop.dependencies.420130019]
     [interop.dependencies.420130020]
 
 [optimism]
-  eip1559_elasticity = 12
-  eip1559_denominator = 50
+  eip1559_elasticity = 2
+  eip1559_denominator = 250
   eip1559_denominator_canyon = 250
 
 [genesis]
-  l2_time = 1793774388
+  l2_time = 1793672244
   [genesis.l1]
-    hash = "0xc6c29fa419be8c3889eeb1ca3798152f1231a96f65e8cb8d68d38efe3b032e2e"
-    number = 12058911
+    hash = "0x8de8b7a1c0fff4f2c53b805434e1d380aaec039abe0e30257ef4672659f3569d"
+    number = 12050477
   [genesis.l2]
-    hash = "0x7264e49acd5cef5405a88db9c0b948932964a9802d59502b76810b7e3ce6c32d"
+    hash = "0xdc8bca0b5bf31a180ac84596fe9e89ba26e6a7d5fe0fb36d90bba860ce6745c4"
     number = 0
   [genesis.system_config]
-    batcherAddress = "0xE21844d5c116405df458B6dee702288F26Bc0123"
+    batcherAddress = "0x8C61C15192c59C039b2dfAc6015970F62D58028c"
     overhead = "0x0000000000000000000000000000000000000000000000000000000000000000"
     scalar = "0x010000000000000000000000000000000000000000000000000c3c9d00000558"
-    gasLimit = 60000000
+    gasLimit = 40000000
 
 [roles]
   ProxyAdminOwner = "0xe934Dc97E347C6aCef74364B50125bb8689c40ff"
 
 [addresses]
-  L1StandardBridgeProxy = "0x5AFa10aC383a050d749150160725976a8AE3F101"
-  OptimismPortalProxy = "0x688A54b8735BcaD8fa16898e9D19F9795490994D"
-  SystemConfigProxy = "0x1B68cDfDD4aE9985F21033169735e5C4A6200f2C"
-  DisputeGameFactoryProxy = "0x200F546563CC5Ca1fd81F4F220F753D301B256dB"
+  L1StandardBridgeProxy = "0x7a98ECCCCbB91639B9b173fEA33570bF6654Db22"
+  OptimismPortalProxy = "0x9Ca37B2e7c76509363B9B487E80cFdE6B34C730F"
+  SystemConfigProxy = "0xA15b902F86A60CafE43034Eee86a5C19Db931E59"
+  DisputeGameFactoryProxy = "0x2D232E4b21447aBFd47c8edFA30700a9BffdE1C4"
