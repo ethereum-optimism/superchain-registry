@@ -1,0 +1,58 @@
+name = "Whitechain"
+public_rpc = "https://rpc.whitechain.io"
+sequencer_rpc = "https://rpc.whitechain.io"
+explorer = "https://explorer.whitechain.io"
+governed_by_optimism = false
+data_availability_type = "eth-da"
+chain_id = 1875
+batch_inbox_addr = "0x00AAa63A0Af768749A569DfdA5FEad3438091ba1"
+block_time = 1
+seq_window_size = 3600
+max_sequencer_drift = 600
+superchain = "mainnet"
+base_fee_vault_recipient = "0x81a60e10996B30356361865a8A00B43231320C31"
+l1_fee_vault_recipient = "0x81a60e10996B30356361865a8A00B43231320C31"
+sequencer_fee_vault_recipient = "0x81a60e10996B30356361865a8A00B43231320C31"
+deployment_tx_hash = "0x88a0adce6fd5fd03dc7e07960d5a72fc7b4c662d254ee383bb6e28c0c21092bd"
+deployment_l1_contracts_version = "tag://op-contracts/v8.0.0"
+deployment_l2_contracts_version = "tag://op-contracts/v8.0.0"
+
+[hardforks]
+  canyon_time = 0
+  delta_time = 0
+  ecotone_time = 0
+  fjord_time = 0
+  granite_time = 0
+  holocene_time = 0
+  isthmus_time = 0
+  jovian_time = 0
+  karst_time = 0
+
+[optimism]
+  eip1559_elasticity = 6
+  eip1559_denominator = 100
+  eip1559_denominator_canyon = 250
+
+[genesis]
+  l2_time = 1792983863
+  [genesis.l1]
+    hash = "0x9e975f39d0588309514bfcc7c45708a959fb91114a00cc3b5d1de18e42ea96ec"
+    number = 26274053
+  [genesis.l2]
+    hash = "0x060f646fa8dc5962e7a96434c01c7c1c17f610d41dbcf91c8b55c0ca6e14d529"
+    number = 50961390
+  [genesis.system_config]
+    batcherAddress = "0x681FCc4272c14f70203Ea655B1EAF9A20557a473"
+    overhead = "0x0000000000000000000000000000000000000000000000000000000000000000"
+    scalar = "0x010000000000000000000000000000000000000000000000000c3c9d00000558"
+    gasLimit = 40000000
+    minBaseFee = 5000000000
+
+[roles]
+  ProxyAdminOwner = "0x568440132075d4E1c3E42111EF561636f4956eAd"
+
+[addresses]
+  L1StandardBridgeProxy = "0x7e954f20F24b7988EA966C4E7880fe6D21dCc2D9"
+  OptimismPortalProxy = "0x0665f74e013b7FCcfDa6dAF8951bAf3C982a3864"
+  SystemConfigProxy = "0x1D761826ad3098D10f6dDfbd143957Aaf2b6e50C"
+  DisputeGameFactoryProxy = "0x1De4f415Dc5bF6e458Cf32d13452c24A35Ec90e3"
