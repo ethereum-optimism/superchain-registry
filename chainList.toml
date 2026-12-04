@@ -731,3 +731,17 @@
     chain = "sepolia-devnets"
   [chains.fault_proofs]
     status = "permissionless"
+
+[[chains]]
+  name = "Whitechain Sepolia"
+  identifier = "sepolia/wch-sepolia"
+  chain_id = 1874
+  rpc = ["https://rpc.testnet.whitechain.io"]
+  explorers = ["https://explorer.testnet.whitechain.io"]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia"
+  [chains.fault_proofs]
+    status = "permissioned"

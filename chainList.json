@@ -1044,5 +1044,25 @@
     "faultProofs": {
       "status": "permissionless"
     }
+  },
+  {
+    "name": "Whitechain Sepolia",
+    "identifier": "sepolia/wch-sepolia",
+    "chainId": 1874,
+    "rpc": [
+      "https://rpc.testnet.whitechain.io"
+    ],
+    "explorers": [
+      "https://explorer.testnet.whitechain.io"
+    ],
+    "governedByOptimism": false,
+    "dataAvailabilityType": "eth-da",
+    "parent": {
+      "type": "L2",
+      "chain": "sepolia"
+    },
+    "faultProofs": {
+      "status": "permissioned"
+    }
   }
 ]
