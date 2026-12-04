@@ -9,24 +9,17 @@ batch_inbox_addr = "0x00AAa63A0Af768749A569DfdA5FEad3438091ba1"
 block_time = 1
 seq_window_size = 3600
 max_sequencer_drift = 600
-superchain = "mainnet"
-base_fee_vault_recipient = "0x81a60e10996B30356361865a8A00B43231320C31"
-l1_fee_vault_recipient = "0x81a60e10996B30356361865a8A00B43231320C31"
-sequencer_fee_vault_recipient = "0x81a60e10996B30356361865a8A00B43231320C31"
-deployment_tx_hash = "0x88a0adce6fd5fd03dc7e07960d5a72fc7b4c662d254ee383bb6e28c0c21092bd"
-deployment_l1_contracts_version = "tag://op-contracts/v8.0.0"
-deployment_l2_contracts_version = "tag://op-contracts/v8.0.0"
 
 [hardforks]
-  canyon_time = 0
-  delta_time = 0
-  ecotone_time = 0
-  fjord_time = 0
-  granite_time = 0
-  holocene_time = 0
-  isthmus_time = 0
-  jovian_time = 0
-  karst_time = 0
+  canyon_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  delta_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  ecotone_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  fjord_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  granite_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  holocene_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  isthmus_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  jovian_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  karst_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
 
 [optimism]
   eip1559_elasticity = 6
