@@ -3,6 +3,7 @@ package manage
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 
@@ -12,6 +13,7 @@ import (
 	"github.com/ethereum-optimism/optimism/op-core/superchain"
 	"github.com/ethereum-optimism/optimism/op-service/jsonutil"
 	"github.com/ethereum-optimism/superchain-registry/ops/internal/config"
+	"github.com/ethereum/go-ethereum/common"
 )
 
 const chainListUrl = "https://chainid.network/chains_mini.json"
@@ -77,7 +79,19 @@ func FetchGlobalChainIDs() (map[uint64]ChainEntry, error) {
 
 // ValidateGenesisIntegrity checks that the genesis JSON, with a chain config derived from cfg,
 // hashes to the genesis block hash in cfg.
+//
+// The genesis may be a stub: an empty alloc plus op-geth's "stateHash" key, which gives the state
+// root of a state too large to keep in the registry. A stub must also give "withdrawalsRoot" when
+// Isthmus is active at genesis, since that header field is the L2ToL1MessagePasser's storage root,
+// which the empty alloc cannot provide. A stub's header is built from its fields with those two
+// roots, so every header field is still checked against the genesis hash; only the state behind
+// the state root cannot be checked.
 func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) error {
+	stub, genesisJSON, err := splitStubGenesis(genesisJSON)
+	if err != nil {
+		return err
+	}
+
 	var genesis opgenesis.Genesis
 	if err := json.Unmarshal(genesisJSON, &genesis); err != nil {
 		return fmt.Errorf("failed to decode genesis: %w", err)
@@ -89,11 +103,66 @@ func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) er
 	genesis.Config = chainConfig
 
 	block := genesis.ToBlock()
+	if stub != nil {
+		if len(genesis.Alloc) != 0 {
+			return errors.New("stub genesis has both a stateHash and a non-empty alloc")
+		}
+		header := block.Header()
+		header.Root = stub.StateHash
+		if chainConfig.IsIsthmus(genesis.Timestamp) {
+			if stub.WithdrawalsRoot == nil {
+				return errors.New("stub genesis is missing withdrawalsRoot, required when Isthmus is active at genesis")
+			}
+			header.WithdrawalsHash = stub.WithdrawalsRoot
+		} else if stub.WithdrawalsRoot != nil {
+			return errors.New("stub genesis sets withdrawalsRoot, which is only used when Isthmus is active at genesis")
+		}
+		block = block.WithSeal(header)
+	}
+
 	if block.Hash() != cfg.Genesis.L2.Hash {
 		return fmt.Errorf("%w: expected %s, got %s", ErrGenesisHashMismatch, cfg.Genesis.L2.Hash.Hex(), block.Hash().Hex())
 	}
 
 	return nil
+}
+
+// stubGenesis holds the header roots that a stub genesis gives in place of its state.
+type stubGenesis struct {
+	StateHash       common.Hash
+	WithdrawalsRoot *common.Hash
+}
+
+// splitStubGenesis returns the stub roots of genesisJSON, or nil if it is not a stub, together
+// with the genesis JSON without the stub keys, which op-core's genesis decoder does not accept.
+func splitStubGenesis(genesisJSON json.RawMessage) (*stubGenesis, json.RawMessage, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(genesisJSON, &fields); err != nil {
+		return nil, nil, fmt.Errorf("failed to decode genesis: %w", err)
+	}
+	rawStateHash, ok := fields["stateHash"]
+	if !ok {
+		return nil, genesisJSON, nil
+	}
+
+	stub := new(stubGenesis)
+	if err := json.Unmarshal(rawStateHash, &stub.StateHash); err != nil {
+		return nil, nil, fmt.Errorf("failed to decode genesis stateHash: %w", err)
+	}
+	if rawWithdrawalsRoot, ok := fields["withdrawalsRoot"]; ok {
+		stub.WithdrawalsRoot = new(common.Hash)
+		if err := json.Unmarshal(rawWithdrawalsRoot, stub.WithdrawalsRoot); err != nil {
+			return nil, nil, fmt.Errorf("failed to decode genesis withdrawalsRoot: %w", err)
+		}
+	}
+
+	delete(fields, "stateHash")
+	delete(fields, "withdrawalsRoot")
+	stripped, err := json.Marshal(fields)
+	if err != nil {
+		return nil, nil, fmt.Errorf("failed to re-encode genesis: %w", err)
+	}
+	return stub, stripped, nil
 }
 
 // opChainConfig returns the chain config of cfg's chain, as op-core builds it from the registry's
