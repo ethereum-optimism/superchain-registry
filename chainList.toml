@@ -734,7 +734,7 @@
 
 [[chains]]
   name = "Whitechain Sepolia"
-  identifier = "sepolia/wch-sepolia"
+  identifier = "sepolia/whitechain"
   chain_id = 1874
   rpc = ["https://rpc.testnet.whitechain.io"]
   explorers = ["https://explorer.testnet.whitechain.io"]

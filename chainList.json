@@ -1047,7 +1047,7 @@
   },
   {
     "name": "Whitechain Sepolia",
-    "identifier": "sepolia/wch-sepolia",
+    "identifier": "sepolia/whitechain",
     "chainId": 1874,
     "rpc": [
       "https://rpc.testnet.whitechain.io"
