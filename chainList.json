@@ -1067,7 +1067,7 @@
   },
   {
     "name": "Whitechain",
-    "identifier": "mainnet/wch",
+    "identifier": "mainnet/whitechain",
     "chainId": 1875,
     "rpc": [
       "https://rpc.whitechain.io"

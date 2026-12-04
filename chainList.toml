@@ -748,7 +748,7 @@
 
 [[chains]]
   name = "Whitechain"
-  identifier = "mainnet/wch"
+  identifier = "mainnet/whitechain"
   chain_id = 1875
   rpc = ["https://rpc.whitechain.io"]
   explorers = ["https://explorer.whitechain.io"]
