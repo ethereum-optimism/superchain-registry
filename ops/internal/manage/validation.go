@@ -81,12 +81,11 @@ func FetchGlobalChainIDs() (map[uint64]ChainEntry, error) {
 // hashes to the genesis block hash in cfg.
 //
 // The genesis may give its state root instead of its state: an empty alloc plus op-geth's
-// "stateHash" key, for a state too large to keep in the registry. Such a genesis must also give
-// "withdrawalsRoot" when
-// Isthmus is active at genesis, since that header field is the L2ToL1MessagePasser's storage root,
-// which the empty alloc cannot provide. Its header is built from its fields with those two
-// roots, so every header field is still checked against the genesis hash; only the state behind
-// the state root cannot be checked.
+// "stateHash" key, for a state too large to keep in the registry. When Isthmus is active at
+// genesis, such a genesis must also give "withdrawalsRoot", the L2ToL1MessagePasser's storage
+// root, which the empty alloc cannot provide. The header is built from the genesis fields with
+// those two roots, so every header field is still checked against the genesis hash; only the
+// state behind the state root cannot be checked.
 func ValidateGenesisIntegrity(cfg *config.Chain, genesisJSON json.RawMessage) error {
 	roots, genesisJSON, err := splitStateHashGenesis(genesisJSON)
 	if err != nil {
@@ -142,8 +141,9 @@ func splitStateHashGenesis(genesisJSON json.RawMessage) (*stateHashRoots, json.R
 	if err := json.Unmarshal(genesisJSON, &fields); err != nil {
 		return nil, nil, fmt.Errorf("failed to decode genesis: %w", err)
 	}
+	// A null key counts as absent, as in op-core's and op-geth's genesis decoders.
 	rawStateHash, ok := fields["stateHash"]
-	if !ok {
+	if !ok || string(rawStateHash) == "null" {
 		return nil, genesisJSON, nil
 	}
 
@@ -151,7 +151,7 @@ func splitStateHashGenesis(genesisJSON json.RawMessage) (*stateHashRoots, json.R
 	if err := json.Unmarshal(rawStateHash, &roots.StateHash); err != nil {
 		return nil, nil, fmt.Errorf("failed to decode genesis stateHash: %w", err)
 	}
-	if rawWithdrawalsRoot, ok := fields["withdrawalsRoot"]; ok {
+	if rawWithdrawalsRoot, ok := fields["withdrawalsRoot"]; ok && string(rawWithdrawalsRoot) != "null" {
 		roots.WithdrawalsRoot = new(common.Hash)
 		if err := json.Unmarshal(rawWithdrawalsRoot, roots.WithdrawalsRoot); err != nil {
 			return nil, nil, fmt.Errorf("failed to decode genesis withdrawalsRoot: %w", err)

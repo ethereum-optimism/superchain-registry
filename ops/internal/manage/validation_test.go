@@ -186,6 +186,18 @@ func TestValidateGenesisIntegrityStateHash(t *testing.T) {
 		})
 	}
 
+	t.Run("treats a null stateHash as absent", func(t *testing.T) {
+		t.Parallel()
+		cfg, err := ReadChainConfig("testdata", "sepolia", "testchain")
+		require.NoError(t, err)
+		genesisJSON, err := ReadSuperchainGenesis("testdata", "sepolia", "testchain")
+		require.NoError(t, err)
+		var fields map[string]any
+		require.NoError(t, json.Unmarshal(genesisJSON, &fields))
+		fields["stateHash"] = nil
+		require.NoError(t, validate(t, cfg, fields))
+	})
+
 	t.Run("validates a pre-Isthmus genesis with a stateHash and rejects its withdrawalsRoot", func(t *testing.T) {
 		t.Parallel()
 		// Replace testchain's alloc (pre-Isthmus) with its state root.
