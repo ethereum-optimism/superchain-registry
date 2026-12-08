@@ -56,4 +56,4 @@ max_sequencer_drift = 600
   L1StandardBridgeProxy = "0xea58fcA6849d79EAd1f26608855c2D6407d54Ce2"
   OptimismPortalProxy = "0x0d83dab629f0e0F9d36c0Cbc89B69a489f0751bD"
   SystemConfigProxy = "0xaeE94b9aB7752D3F7704bDE212c0C6A0b701571D"
-  DisputeGameFactoryProxy = "0xeff73e5aa3B9AEC32c659Aa3E00444d20a84394b"
+  DisputeGameFactoryProxy = "0x284272472e1340B69e51C118a264Da686205C43D"
