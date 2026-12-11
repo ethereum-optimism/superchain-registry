@@ -1084,5 +1084,25 @@
     "faultProofs": {
       "status": "permissioned"
     }
+  },
+  {
+    "name": "vision-0",
+    "identifier": "sepolia-devnets/vision-0",
+    "chainId": 420130025,
+    "rpc": [
+      "https://vision-0.optimism.io/rpc"
+    ],
+    "explorers": [
+      ""
+    ],
+    "governedByOptimism": false,
+    "dataAvailabilityType": "eth-da",
+    "parent": {
+      "type": "L2",
+      "chain": "sepolia-devnets"
+    },
+    "faultProofs": {
+      "status": "permissioned"
+    }
   }
 ]
