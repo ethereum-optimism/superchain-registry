@@ -55,22 +55,6 @@
 | Whitechain Sepolia | ❌ | ❌ | https://explorer.testnet.whitechain.io | `https://rpc.testnet.whitechain.io` | `https://rpc.testnet.whitechain.io` |
 | World Chain Sepolia Testnet | ❌ | ❌ | https://worldchain-sepolia.explorer.alchemy.com/ | `https://worldchain-sepolia.g.alchemy.com/public` | `https://worldchain-sepolia-sequencer.g.alchemy.com` |
 | Zora Sepolia Testnet | ❌ | ✅ | https://sepolia.explorer.zora.energy | `https://sepolia.rpc.zora.energy` | `https://sepolia.rpc.zora.energy` |
-### sepolia-devnet-2
-
-| Chain Name | OP Governed[^1] | Superchain Hardforks[^2] | Explorer | Public RPC | Sequencer RPC
-|---|---|---|---|---|---|
-| sepolia-devnet-2 | ❌ | ✅ |  | `https://sepolia-devnet-2.optimism.io/rpc` | `` |
-### sepolia-devnet-3
-
-| Chain Name | OP Governed[^1] | Superchain Hardforks[^2] | Explorer | Public RPC | Sequencer RPC
-|---|---|---|---|---|---|
-| sepolia-devnet-3 | ❌ | ✅ |  | `https://sepolia-devnet-3.optimism.io/rpc` | `` |
-### sepolia-devnet-4-5
-
-| Chain Name | OP Governed[^1] | Superchain Hardforks[^2] | Explorer | Public RPC | Sequencer RPC
-|---|---|---|---|---|---|
-| sepolia-devnet-4 | ❌ | ✅ |  | `https://sepolia-devnet-4.optimism.io/rpc` | `` |
-| sepolia-devnet-5 | ❌ | ✅ |  | `https://sepolia-devnet-5.optimism.io/rpc` | `` |
 ### sepolia-devnet-6
 
 | Chain Name | OP Governed[^1] | Superchain Hardforks[^2] | Explorer | Public RPC | Sequencer RPC
@@ -81,6 +65,10 @@
 | Chain Name | OP Governed[^1] | Superchain Hardforks[^2] | Explorer | Public RPC | Sequencer RPC
 |---|---|---|---|---|---|
 | op-int-0 | ❌ | ✅ |  | `https://op-int-0.optimism.io/rpc` | `` |
+| sepolia-devnet-2 | ❌ | ✅ |  | `https://sepolia-devnet-2.optimism.io/rpc` | `` |
+| sepolia-devnet-3 | ❌ | ✅ |  | `https://sepolia-devnet-3.optimism.io/rpc` | `` |
+| sepolia-devnet-4 | ❌ | ✅ |  | `https://sepolia-devnet-4.optimism.io/rpc` | `` |
+| sepolia-devnet-5 | ❌ | ✅ |  | `https://sepolia-devnet-5.optimism.io/rpc` | `` |
 | uni-int-0 | ❌ | ✅ |  | `https://uni-int-0.optimism.io/rpc` | `` |
 
 
