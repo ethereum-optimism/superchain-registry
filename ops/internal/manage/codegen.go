@@ -168,7 +168,7 @@ func (s *CodegenSyncer) UpdateChainList(chainID string, onchainCfg chaininfo.Con
 
 	if onchainCfg.FaultProofStatus == nil {
 		chainListEntry.FaultProofs = config.FaultProofs{Status: "none"}
-	} else if onchainCfg.FaultProofStatus.RespectedGameType == 0 || onchainCfg.FaultProofStatus.RespectedGameType == 8 || onchainCfg.FaultProofStatus.RespectedGameType == 9 {
+	} else if isPermissionlessGameType(onchainCfg.FaultProofStatus.RespectedGameType) {
 		chainListEntry.FaultProofs = config.FaultProofs{Status: "permissionless"}
 	} else {
 		chainListEntry.FaultProofs = config.FaultProofs{Status: "permissioned"}
@@ -304,4 +304,15 @@ func GenChainsReadme(rootP string, outP string) error {
 	}
 
 	return nil
+}
+
+// isPermissionlessGameType reports whether anyone may propose and challenge in games of the given type:
+// CANNON (0), CANNON_KONA (8), SUPER_CANNON_KONA (9) and ZK_DISPUTE_GAME (10).
+func isPermissionlessGameType(gameType uint32) bool {
+	switch gameType {
+	case 0, 8, 9, 10:
+		return true
+	default:
+		return false
+	}
 }
