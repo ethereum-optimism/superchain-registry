@@ -216,6 +216,7 @@ func TestCodegenSyncer_UpdateChainListSuperGameTypes(t *testing.T) {
 	}{
 		{name: "super permissioned", respectedGameType: 5, expectedStatus: "permissioned"},
 		{name: "super cannon kona", respectedGameType: 9, expectedStatus: "permissionless"},
+		{name: "zk dispute game", respectedGameType: 10, expectedStatus: "permissionless"},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			lgr := log.NewLogger(log.DiscardHandler())
