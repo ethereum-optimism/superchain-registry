@@ -162,26 +162,6 @@
     }
   },
   {
-    "name": "Lyra Chain",
-    "identifier": "mainnet/lyra",
-    "chainId": 957,
-    "rpc": [
-      "https://rpc.lyra.finance"
-    ],
-    "explorers": [
-      "https://explorer.lyra.finance"
-    ],
-    "governedByOptimism": false,
-    "dataAvailabilityType": "alt-da",
-    "parent": {
-      "type": "L2",
-      "chain": "mainnet"
-    },
-    "faultProofs": {
-      "status": "permissioned"
-    }
-  },
-  {
     "name": "Metal L2",
     "identifier": "mainnet/metal",
     "chainId": 1750,
