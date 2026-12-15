@@ -113,20 +113,6 @@
     status = "permissionless"
 
 [[chains]]
-  name = "Lyra Chain"
-  identifier = "mainnet/lyra"
-  chain_id = 957
-  rpc = ["https://rpc.lyra.finance"]
-  explorers = ["https://explorer.lyra.finance"]
-  governed_by_optimism = false
-  data_availability_type = "alt-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "permissioned"
-
-[[chains]]
   name = "Metal L2"
   identifier = "mainnet/metal"
   chain_id = 1750
