@@ -745,3 +745,17 @@
     chain = "mainnet"
   [chains.fault_proofs]
     status = "permissioned"
+
+[[chains]]
+  name = "compliance-0"
+  identifier = "sepolia-devnets/compliance-0"
+  chain_id = 420130026
+  rpc = ["https://compliance-0.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnets"
+  [chains.fault_proofs]
+    status = "permissioned"

@@ -1,0 +1,54 @@
+name = "compliance-0"
+public_rpc = "https://compliance-0.optimism.io/rpc"
+sequencer_rpc = ""
+explorer = ""
+governed_by_optimism = false
+data_availability_type = "eth-da"
+chain_id = 420130026
+batch_inbox_addr = "0x00805559A5004f93129eFF8a620fFD072E86B538"
+block_time = 2
+seq_window_size = 3600
+max_sequencer_drift = 600
+
+[hardforks]
+  canyon_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  delta_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  ecotone_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  fjord_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  granite_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  holocene_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  isthmus_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  jovian_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  karst_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+
+[interop]
+  [interop.dependencies]
+    [interop.dependencies.420130026]
+
+[optimism]
+  eip1559_elasticity = 6
+  eip1559_denominator = 250
+  eip1559_denominator_canyon = 250
+
+[genesis]
+  l2_time = 1797353664
+  [genesis.l1]
+    hash = "0x89a5f6518aee8e289cc194b352677100dc98af82418824822e5bfa659bbe8d0f"
+    number = 12344067
+  [genesis.l2]
+    hash = "0x2496e019a116c06b6cf7ed38726f58de99aebc70bbef416f7eeed2ea4357cd3b"
+    number = 0
+  [genesis.system_config]
+    batcherAddress = "0x1817Ad82703Dcf8DDC3D435bFEAa5B52b300e9D3"
+    overhead = "0x0000000000000000000000000000000000000000000000000000000000000000"
+    scalar = "0x010000000000000000000000000000000000000000000000000c3c9d00000558"
+    gasLimit = 30000000
+
+[roles]
+  ProxyAdminOwner = "0xe934Dc97E347C6aCef74364B50125bb8689c40ff"
+
+[addresses]
+  L1StandardBridgeProxy = "0x362c55d92fa57ffA2A8aD38e59F605eF041e59BA"
+  OptimismPortalProxy = "0x1d7E75cE053341A455eF3Eb1192C50DA0D690cd2"
+  SystemConfigProxy = "0x3642a95392d85205E958706b428F0eD0dF87EfDb"
+  DisputeGameFactoryProxy = "0x55982C340a9F81Aa81Ec02719d9a6cFe65E83442"

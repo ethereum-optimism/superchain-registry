@@ -79,6 +79,7 @@
 
 | Chain Name | OP Governed[^1] | Superchain Hardforks[^2] | Explorer | Public RPC | Sequencer RPC
 |---|---|---|---|---|---|
+| compliance-0 | ❌ | ❌ |  | `https://compliance-0.optimism.io/rpc` | `` |
 | op-int-0 | ❌ | ✅ |  | `https://op-int-0.optimism.io/rpc` | `` |
 | uni-int-0 | ❌ | ✅ |  | `https://uni-int-0.optimism.io/rpc` | `` |
 
