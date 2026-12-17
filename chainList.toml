@@ -608,7 +608,7 @@
 
 [[chains]]
   name = "sepolia-devnet-2"
-  identifier = "sepolia-devnet-2/sepolia-devnet-2"
+  identifier = "sepolia-devnets/sepolia-devnet-2"
   chain_id = 420130015
   rpc = ["https://sepolia-devnet-2.optimism.io/rpc"]
   explorers = [""]
@@ -616,13 +616,13 @@
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
-    chain = "sepolia-devnet-2"
+    chain = "sepolia-devnets"
   [chains.fault_proofs]
     status = "permissionless"
 
 [[chains]]
   name = "sepolia-devnet-3"
-  identifier = "sepolia-devnet-3/sepolia-devnet-3"
+  identifier = "sepolia-devnets/sepolia-devnet-3"
   chain_id = 420130018
   rpc = ["https://sepolia-devnet-3.optimism.io/rpc"]
   explorers = [""]
@@ -630,7 +630,7 @@
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
-    chain = "sepolia-devnet-3"
+    chain = "sepolia-devnets"
   [chains.fault_proofs]
     status = "permissioned"
 
