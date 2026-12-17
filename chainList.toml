@@ -674,7 +674,7 @@
     type = "L2"
     chain = "sepolia-devnets"
   [chains.fault_proofs]
-    status = "permissionless"
+    status = "permissioned"
 
 [[chains]]
   name = "uni-int-0"
@@ -688,7 +688,7 @@
     type = "L2"
     chain = "sepolia-devnets"
   [chains.fault_proofs]
-    status = "permissionless"
+    status = "permissioned"
 
 [[chains]]
   name = "Whitechain Sepolia"

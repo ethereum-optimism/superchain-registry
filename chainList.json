@@ -962,7 +962,7 @@
       "chain": "sepolia-devnets"
     },
     "faultProofs": {
-      "status": "permissionless"
+      "status": "permissioned"
     }
   },
   {
@@ -982,7 +982,7 @@
       "chain": "sepolia-devnets"
     },
     "faultProofs": {
-      "status": "permissionless"
+      "status": "permissioned"
     }
   },
   {
