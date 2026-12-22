@@ -1,19 +1,4 @@
 [[chains]]
-  name = "Automata Mainnet"
-  identifier = "mainnet/automata"
-  chain_id = 65536
-  rpc = ["https://rpc.ata.network"]
-  explorers = ["https://explorer.ata.network"]
-  governed_by_optimism = false
-  data_availability_type = "alt-da"
-  gas_paying_token = "0xA2120b9e674d3fC3875f415A7DF52e382F141225"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "none"
-
-[[chains]]
   name = "BOB"
   identifier = "mainnet/bob"
   chain_id = 60808
@@ -128,53 +113,11 @@
     status = "permissionless"
 
 [[chains]]
-  name = "Lisk"
-  identifier = "mainnet/lisk"
-  chain_id = 1135
-  rpc = ["https://rpc.api.lisk.com"]
-  explorers = ["https://blockscout.lisk.com"]
-  governed_by_optimism = false
-  data_availability_type = "eth-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "permissioned"
-
-[[chains]]
-  name = "Lyra Chain"
-  identifier = "mainnet/lyra"
-  chain_id = 957
-  rpc = ["https://rpc.lyra.finance"]
-  explorers = ["https://explorer.lyra.finance"]
-  governed_by_optimism = false
-  data_availability_type = "alt-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "permissioned"
-
-[[chains]]
   name = "Metal L2"
   identifier = "mainnet/metal"
   chain_id = 1750
   rpc = ["https://rpc.metall2.com"]
   explorers = ["https://explorer.metall2.com"]
-  governed_by_optimism = true
-  data_availability_type = "eth-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "permissioned"
-
-[[chains]]
-  name = "Mint Mainnet"
-  identifier = "mainnet/mint"
-  chain_id = 185
-  rpc = ["https://rpc.mintchain.io"]
-  explorers = ["https://explorer.mintchain.io"]
   governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
@@ -189,7 +132,7 @@
   chain_id = 34443
   rpc = ["https://mainnet.mode.network"]
   explorers = ["https://explorer.mode.network"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -226,20 +169,6 @@
     status = "permissioned"
 
 [[chains]]
-  name = "Polynomial"
-  identifier = "mainnet/polynomial"
-  chain_id = 8008
-  rpc = ["https://rpc.polynomial.fi"]
-  explorers = ["https://polynomialscan.io"]
-  governed_by_optimism = false
-  data_availability_type = "eth-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "permissioned"
-
-[[chains]]
   name = "RACE Mainnet"
   identifier = "mainnet/race"
   chain_id = 6805
@@ -247,20 +176,6 @@
   explorers = ["https://racescan.io/"]
   governed_by_optimism = false
   data_availability_type = "eth-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "none"
-
-[[chains]]
-  name = "Redstone"
-  identifier = "mainnet/redstone"
-  chain_id = 690
-  rpc = ["https://rpc.redstonechain.com"]
-  explorers = ["https://explorer.redstone.xyz"]
-  governed_by_optimism = false
-  data_availability_type = "alt-da"
   [chains.parent]
     type = "L2"
     chain = "mainnet"
@@ -302,20 +217,6 @@
   rpc = ["https://rpc.soneium.org"]
   explorers = ["https://soneium.blockscout.com/"]
   governed_by_optimism = true
-  data_availability_type = "eth-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "permissioned"
-
-[[chains]]
-  name = "Superseed"
-  identifier = "mainnet/sseed"
-  chain_id = 5330
-  rpc = ["https://mainnet.superseed.xyz"]
-  explorers = ["https://explorer.superseed.xyz"]
-  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -366,26 +267,12 @@
     status = "permissioned"
 
 [[chains]]
-  name = "Xterio Chain (ETH)"
-  identifier = "mainnet/xterio-eth"
-  chain_id = 2702128
-  rpc = ["https://xterio-eth.alt.technology/"]
-  explorers = ["https://eth.xterscan.io/"]
-  governed_by_optimism = false
-  data_availability_type = "alt-da"
-  [chains.parent]
-    type = "L2"
-    chain = "mainnet"
-  [chains.fault_proofs]
-    status = "none"
-
-[[chains]]
   name = "Zora"
   identifier = "mainnet/zora"
   chain_id = 7777777
   rpc = ["https://rpc.zora.energy"]
   explorers = ["https://explorer.zora.energy"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -465,26 +352,12 @@
     status = "permissionless"
 
 [[chains]]
-  name = "Lisk Sepolia Testnet"
-  identifier = "sepolia/lisk"
-  chain_id = 4202
-  rpc = ["https://rpc.sepolia-api.lisk.com"]
-  explorers = ["https://sepolia-blockscout.lisk.com"]
-  governed_by_optimism = false
-  data_availability_type = "eth-da"
-  [chains.parent]
-    type = "L2"
-    chain = "sepolia"
-  [chains.fault_proofs]
-    status = "none"
-
-[[chains]]
   name = "Metal L2 Testnet"
   identifier = "sepolia/metal"
   chain_id = 1740
   rpc = ["https://testnet.rpc.metall2.com"]
   explorers = ["https://testnet.explorer.metall2.com"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -498,7 +371,7 @@
   chain_id = 919
   rpc = ["https://sepolia.mode.network"]
   explorers = ["https://sepolia.explorer.mode.network"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -639,7 +512,7 @@
   chain_id = 999999999
   rpc = ["https://sepolia.rpc.zora.energy"]
   explorers = ["https://sepolia.explorer.zora.energy"]
-  governed_by_optimism = true
+  governed_by_optimism = false
   data_availability_type = "eth-da"
   [chains.parent]
     type = "L2"
@@ -758,5 +631,103 @@
   [chains.parent]
     type = "L2"
     chain = "sepolia-devnet-3"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "GIWA Sepolia Testnet"
+  identifier = "sepolia/giwa"
+  chain_id = 91342
+  rpc = ["https://sepolia-rpc.giwa.io"]
+  explorers = ["https://sepolia-explorer.giwa.io"]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "sepolia-devnet-6"
+  identifier = "sepolia-devnet-6/sepolia-devnet-6"
+  chain_id = 420130021
+  rpc = ["https://sepolia-devnet-6.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnet-6"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "op-int-0"
+  identifier = "sepolia-devnets/op-int-0"
+  chain_id = 420130023
+  rpc = ["https://op-int-0.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnets"
+  [chains.fault_proofs]
+    status = "permissionless"
+
+[[chains]]
+  name = "uni-int-0"
+  identifier = "sepolia-devnets/uni-int-0"
+  chain_id = 420130024
+  rpc = ["https://uni-int-0.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnets"
+  [chains.fault_proofs]
+    status = "permissionless"
+
+[[chains]]
+  name = "Whitechain Sepolia"
+  identifier = "sepolia/whitechain"
+  chain_id = 1874
+  rpc = ["https://rpc.testnet.whitechain.io"]
+  explorers = ["https://explorer.testnet.whitechain.io"]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "Whitechain"
+  identifier = "mainnet/whitechain"
+  chain_id = 1875
+  rpc = ["https://rpc.whitechain.io"]
+  explorers = ["https://explorer.whitechain.io"]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "mainnet"
+  [chains.fault_proofs]
+    status = "permissioned"
+
+[[chains]]
+  name = "compliance-0"
+  identifier = "sepolia-devnets/compliance-0"
+  chain_id = 420130026
+  rpc = ["https://compliance-0.optimism.io/rpc"]
+  explorers = [""]
+  governed_by_optimism = false
+  data_availability_type = "eth-da"
+  [chains.parent]
+    type = "L2"
+    chain = "sepolia-devnets"
   [chains.fault_proofs]
     status = "permissioned"

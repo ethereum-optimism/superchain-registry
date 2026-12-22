@@ -23,6 +23,12 @@ max_sequencer_drift = 600
   jovian_time = 1763568001 # Wed 19 Nov 2025 16:00:01 UTC
   karst_time = 1781712001 # Wed 17 Jun 2026 16:00:01 UTC
   keep_karst_upgrade_gas = true
+  lagoon_time = 1796918401 # Thu 10 Dec 2026 16:00:01 UTC
+
+[interop]
+  [interop.dependencies]
+    [interop.dependencies.11155420]
+    [interop.dependencies.1301]
 
 [optimism]
   eip1559_elasticity = 6
@@ -44,10 +50,10 @@ max_sequencer_drift = 600
     gasLimit = 30000000
 
 [roles]
-  ProxyAdminOwner = "0xd363339eE47775888Df411A163c586a8BdEA9dbf"
+  ProxyAdminOwner = "0x1Eb2fFc903729a0F03966B917003800b145F56E2"
 
 [addresses]
   L1StandardBridgeProxy = "0xea58fcA6849d79EAd1f26608855c2D6407d54Ce2"
   OptimismPortalProxy = "0x0d83dab629f0e0F9d36c0Cbc89B69a489f0751bD"
   SystemConfigProxy = "0xaeE94b9aB7752D3F7704bDE212c0C6A0b701571D"
-  DisputeGameFactoryProxy = "0xeff73e5aa3B9AEC32c659Aa3E00444d20a84394b"
+  DisputeGameFactoryProxy = "0x284272472e1340B69e51C118a264Da686205C43D"

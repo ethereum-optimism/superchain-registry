@@ -1,17 +1,19 @@
 package report
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
 	"strings"
 
+	"github.com/ethereum-optimism/optimism/op-service/log"
 	"github.com/ethereum-optimism/superchain-registry/ops/internal/deployer"
-	"github.com/ethereum/go-ethereum/log"
 )
 
 // ScanL2 uses op-deployer to generate a standard genesis and diffs it against the provided genesis
 func ScanL2(
+	wd string,
 	statePath string,
 	l2ChainId uint64,
 	l1RpcUrl string,
@@ -24,14 +26,18 @@ func ScanL2(
 	}
 
 	lgr := log.NewLogger(log.NewTerminalHandlerWithLevel(os.Stderr, log.LevelInfo, false))
-	opd, err := deployer.NewOpDeployer(lgr, picker)
+	opd, err := deployer.NewOpDeployer(lgr, wd, picker)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create op-deployer: %w", err)
 	}
 
-	originalGenesis, err := opd.InspectGenesis(statePath, strconv.FormatUint(l2ChainId, 10))
+	originalGenesisJSON, err := opd.InspectGenesis(statePath, strconv.FormatUint(l2ChainId, 10))
 	if err != nil {
 		return nil, fmt.Errorf("failed to inspect genesis: %w", err)
+	}
+	var originalGenesis deployer.OpaqueMap
+	if err := json.Unmarshal(originalGenesisJSON, &originalGenesis); err != nil {
+		return nil, fmt.Errorf("failed to decode genesis: %w", err)
 	}
 
 	standardGenesis, err := opd.GenerateStandardGenesis(statePath, strconv.FormatUint(l2ChainId, 10), l1RpcUrl)
@@ -65,7 +71,7 @@ func ScanL2(
 	var report L2Report
 	report.Release = l2Release
 
-	genesisDiffs := deployer.DiffOpaqueMaps("genesis", *originalGenesis, *standardGenesis)
+	genesisDiffs := deployer.DiffOpaqueMaps("genesis", originalGenesis, *standardGenesis)
 	report.GenesisDiffs = genesisDiffs
 
 	return &report, nil

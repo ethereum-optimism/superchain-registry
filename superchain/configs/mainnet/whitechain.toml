@@ -1,0 +1,51 @@
+name = "Whitechain"
+public_rpc = "https://rpc.whitechain.io"
+sequencer_rpc = "https://rpc.whitechain.io"
+explorer = "https://explorer.whitechain.io"
+governed_by_optimism = false
+data_availability_type = "eth-da"
+chain_id = 1875
+batch_inbox_addr = "0x00AAa63A0Af768749A569DfdA5FEad3438091ba1"
+block_time = 1
+seq_window_size = 3600
+max_sequencer_drift = 600
+
+[hardforks]
+  canyon_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  delta_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  ecotone_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  fjord_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  granite_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  holocene_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  isthmus_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  jovian_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+  karst_time = 0 # Thu 1 Jan 1970 00:00:00 UTC
+
+[optimism]
+  eip1559_elasticity = 6
+  eip1559_denominator = 100
+  eip1559_denominator_canyon = 250
+
+[genesis]
+  l2_time = 1792983863
+  [genesis.l1]
+    hash = "0x9e975f39d0588309514bfcc7c45708a959fb91114a00cc3b5d1de18e42ea96ec"
+    number = 26274053
+  [genesis.l2]
+    hash = "0x060f646fa8dc5962e7a96434c01c7c1c17f610d41dbcf91c8b55c0ca6e14d529"
+    number = 50961390
+  [genesis.system_config]
+    batcherAddress = "0x681FCc4272c14f70203Ea655B1EAF9A20557a473"
+    overhead = "0x0000000000000000000000000000000000000000000000000000000000000000"
+    scalar = "0x010000000000000000000000000000000000000000000000000c3c9d00000558"
+    gasLimit = 40000000
+    minBaseFee = 5000000000
+
+[roles]
+  ProxyAdminOwner = "0x568440132075d4E1c3E42111EF561636f4956eAd"
+
+[addresses]
+  L1StandardBridgeProxy = "0x7e954f20F24b7988EA966C4E7880fe6D21dCc2D9"
+  OptimismPortalProxy = "0x0665f74e013b7FCcfDa6dAF8951bAf3C982a3864"
+  SystemConfigProxy = "0x1D761826ad3098D10f6dDfbd143957Aaf2b6e50C"
+  DisputeGameFactoryProxy = "0x1De4f415Dc5bF6e458Cf32d13452c24A35Ec90e3"

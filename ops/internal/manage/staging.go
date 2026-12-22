@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/ethereum-optimism/optimism/op-chain-ops/genesis"
+	"github.com/ethereum-optimism/optimism/op-service/eth"
 	"github.com/ethereum-optimism/superchain-registry/ops/internal/config"
 	"github.com/ethereum-optimism/superchain-registry/ops/internal/deployer"
 	"github.com/ethereum-optimism/superchain-registry/ops/internal/paths"
@@ -53,7 +54,7 @@ func InflateChainConfig(opd *deployer.OpDeployer, st deployer.OpaqueState, state
 	cfg.L1FeeVaultRecipient = *config.NewChecksummedAddress(dc.L1FeeVaultRecipient)
 	cfg.SequencerFeeVaultRecipient = *config.NewChecksummedAddress(dc.SequencerFeeVaultRecipient)
 
-	if err := CopyDeployConfigHFTimes(&dc.UpgradeScheduleDeployConfig, &cfg.Hardforks); err != nil {
+	if err := CopyDeployConfigHFTimes(&dc.UpgradeScheduleDeployConfig, &cfg.Hardforks, rollup.Genesis.L2Time); err != nil {
 		return nil, fmt.Errorf("failed to copy deploy config hardfork times: %w", err)
 	}
 
@@ -84,12 +85,7 @@ func InflateChainConfig(opd *deployer.OpDeployer, st deployer.OpaqueState, state
 			Hash:   rollup.Genesis.L2.Hash,
 			Number: rollup.Genesis.L2.Number,
 		},
-		SystemConfig: config.SystemConfig{
-			BatcherAddr: *config.NewChecksummedAddress(rollup.Genesis.SystemConfig.BatcherAddr),
-			Overhead:    common.Hash(rollup.Genesis.SystemConfig.Overhead),
-			Scalar:      common.Hash(rollup.Genesis.SystemConfig.Scalar),
-			GasLimit:    rollup.Genesis.SystemConfig.GasLimit,
-		},
+		SystemConfig: SystemConfigFromRollup(rollup.Genesis.SystemConfig),
 	}
 
 	roles, err := GetRolesFromState(st, idx)
@@ -120,7 +116,32 @@ func InflateChainConfig(opd *deployer.OpDeployer, st deployer.OpaqueState, state
 	return cfg, nil
 }
 
-func CopyDeployConfigHFTimes(src *genesis.UpgradeScheduleDeployConfig, dst *config.Hardforks) error {
+// SystemConfigFromRollup converts a rollup genesis system config to the registry's form; see
+// config.SystemConfig for the zero-omission rule.
+func SystemConfigFromRollup(sysCfg eth.SystemConfig) config.SystemConfig {
+	out := config.SystemConfig{
+		BatcherAddr: *config.NewChecksummedAddress(sysCfg.BatcherAddr),
+		Overhead:    common.Hash(sysCfg.Overhead),
+		Scalar:      common.Hash(sysCfg.Scalar),
+		GasLimit:    sysCfg.GasLimit,
+	}
+	if ofp := eth.DecodeOperatorFeeParams(sysCfg.OperatorFeeParams); ofp.Scalar != 0 || ofp.Constant != 0 {
+		out.OperatorFeeScalar = &ofp.Scalar
+		out.OperatorFeeConstant = &ofp.Constant
+	}
+	if v := sysCfg.MinBaseFee; v != 0 {
+		out.MinBaseFee = &v
+	}
+	if v := sysCfg.DAFootprintGasScalar; v != 0 {
+		out.DAFootprintGasScalar = &v
+	}
+	return out
+}
+
+// CopyDeployConfigHFTimes converts the deploy config's hardfork offsets, which are relative to
+// l2GenesisTime, into the absolute activation times the registry stores. A zero offset means the
+// fork is active at genesis and is stored as 0, matching op-chain-ops' offsetToUpgradeTime.
+func CopyDeployConfigHFTimes(src *genesis.UpgradeScheduleDeployConfig, dst *config.Hardforks, l2GenesisTime uint64) error {
 	if src == nil || dst == nil {
 		return errors.New("source and destination must not be nil")
 	}
@@ -161,9 +182,12 @@ func CopyDeployConfigHFTimes(src *genesis.UpgradeScheduleDeployConfig, dst *conf
 			return fmt.Errorf("destination field %s doesn't exist", dstFieldName)
 		}
 
-		// Create a new HardforkTime pointer and set its value
+		activationTime := uint64(0)
+		if offset := srcField.Elem().Uint(); offset > 0 {
+			activationTime = l2GenesisTime + offset
+		}
 		newHardforkTime := new(config.HardforkTime)
-		*newHardforkTime = config.HardforkTime(srcField.Elem().Uint())
+		*newHardforkTime = config.HardforkTime(activationTime)
 
 		// Set the destination field
 		dstField.Set(reflect.ValueOf(newHardforkTime))

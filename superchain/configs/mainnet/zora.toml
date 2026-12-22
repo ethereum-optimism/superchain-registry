@@ -2,7 +2,7 @@ name = "Zora"
 public_rpc = "https://rpc.zora.energy"
 sequencer_rpc = "https://rpc.zora.energy"
 explorer = "https://explorer.zora.energy"
-governed_by_optimism = true
+governed_by_optimism = false
 superchain_time = 0
 data_availability_type = "eth-da"
 chain_id = 7777777
@@ -42,7 +42,7 @@ max_sequencer_drift = 600
     gasLimit = 30000000
 
 [roles]
-  ProxyAdminOwner = "0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A"
+  ProxyAdminOwner = "0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"
 
 [addresses]
   L1StandardBridgeProxy = "0x3e2Ea9B92B7E48A52296fD261dc26fd995284631"

@@ -95,7 +95,7 @@ A member of our team will review your PR. When ready, we will generate code from
 
 We **strongly recommend** that you use `op-deployer` to deploy your chain.
 `op-deployer` can be configured to create L3s, alt-DA and custom gas token chains.
-(See the [`op-deployer` docs](https://devdocs.optimism.io/op-deployer/) for more.)
+(See the [`op-deployer` docs](https://docs.optimism.io/chain-operators/tools/op-deployer) for more.)
 However, if your chain requires further modifications, you may need to use a custom deployment method and
 manually create the files needed to add your chain to the Superchain Registry.
 
@@ -154,6 +154,15 @@ deployment_l2_contracts_version = "tag://op-contracts/v1.7.0-beta.1+l2-contracts
     overhead = "0x0000000000000000000000000000000000000000000000000000000000000000"
     scalar = "0x010000000000000000000000000000000000000000000000000c5fc500000558"
     gasLimit = 60000000
+    # Optional: only for chains whose genesis system config set these (post-Isthmus operator fee,
+    # post-Jovian min base fee / DA footprint gas scalar). `minBaseFee` and `daFootprintGasScalar`
+    # come straight from rollup.json `genesis.system_config`; the operator fee is stored there packed
+    # as `operatorFeeParams` (`create-config` unpacks it for you). Omit when zero (the operator fee
+    # pair is written together).
+    # operatorFeeScalar = 0
+    # operatorFeeConstant = 0
+    # minBaseFee = 0
+    # daFootprintGasScalar = 0
 
 [roles]
   SystemConfigOwner = "0x0000000000000000000000000000000000000001"
@@ -207,7 +216,7 @@ You can leave all these values as `0` if your chain has opted in to Superchain-w
 
 #### Genesis
 
-The `[genesis]` section contains the hashes for the L1 start block of the rollup and the hash of the genesis of the L2. The L2 genesis hash is generated from its genesis file. Note that this is unrelated to the ZST encoding in step 4.
+The `[genesis]` section contains the hashes for the L1 start block of the rollup and the hash of the genesis of the L2. The L2 genesis hash is generated from its genesis file. Note that this is unrelated to the ZST encoding in step 3.
 
 #### Roles and addresses
 
@@ -215,7 +224,7 @@ The `[genesis]` section contains the hashes for the L1 start block of the rollup
 (If you deploy your chain using a custom tool, you will need to specify them at some point.
 Keep them handy so you can add your chain to the Superchain Registry!)
 
-### 4. ZST-encode your genesis file.
+### 3. ZST-encode your genesis file.
 
 The Superchain Registry requires ZST-encoded genesis files.
 To ZST-encode your genesis file, run
